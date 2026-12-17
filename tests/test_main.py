@@ -1,5 +1,4 @@
-﻿@'
-import os
+﻿import os
 import sys
 from pathlib import Path
 
@@ -32,4 +31,3 @@ def test_saude_retorna_ok(monkeypatch):
     resultado = saude()
 
     assert resultado == {"ok": True}
-'@ | Set-Content -Encoding utf8 .\tests\test_main.py
