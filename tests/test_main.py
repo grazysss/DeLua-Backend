@@ -1,4 +1,9 @@
-﻿import os
+﻿@'
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 os.environ.setdefault("JWT_SECRET", "chave-de-teste")
@@ -27,3 +32,4 @@ def test_saude_retorna_ok(monkeypatch):
     resultado = saude()
 
     assert resultado == {"ok": True}
+'@ | Set-Content -Encoding utf8 .\tests\test_main.py
