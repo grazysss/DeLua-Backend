@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import bcrypt
 import jwt
@@ -22,7 +22,7 @@ def conferir_senha(senha: str, hash_guardado: str) -> bool:
 
 
 def criar_token(usuario_id: int) -> str:
-    expira = datetime.now(timezone.utc) + timedelta(days=JWT_DIAS)
+    expira = datetime.now(UTC) + timedelta(days=JWT_DIAS)
     return jwt.encode({"sub": str(usuario_id), "exp": expira}, JWT_SECRET, algorithm="HS256")
 
 
@@ -77,7 +77,7 @@ _tentativas: dict[str, list[datetime]] = {}
 
 def limitar_tentativas(request: Request):
     quem = request.client.host if request.client else "desconhecido"
-    agora = datetime.now(timezone.utc)
+    agora = datetime.now(UTC)
     recentes = [t for t in _tentativas.get(quem, []) if agora - t < timedelta(minutes=15)]
     if len(recentes) >= 20:
         raise HTTPException(status_code=429, detail="Muitas tentativas. Aguarde alguns minutos.")

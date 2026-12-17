@@ -6,7 +6,16 @@ from sqlalchemy import text
 
 from .banco import engine
 from .config import ORIGENS_PERMITIDAS
-from .rotas import auth, conteudos, interacoes, afirmacoes, indicadores, ajuda, profissionais, admin  
+from .rotas import (
+    admin,
+    afirmacoes,
+    ajuda,
+    auth,
+    conteudos,
+    indicadores,
+    interacoes,
+    profissionais,
+)
 
 app = FastAPI(title="DeLua API", version="1.0.0", description="API do Projeto Integrador DeLua.")
 

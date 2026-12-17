@@ -15,6 +15,13 @@ elif url.startswith("postgresql+psycopg://"):
         1
     )
 
+elif url.startswith("postgresql://"):
+    url = url.replace(
+        "postgresql://",
+        "postgresql+psycopg2://",
+        1
+    )
+
 engine = create_engine(url, pool_pre_ping=True)
 
 
