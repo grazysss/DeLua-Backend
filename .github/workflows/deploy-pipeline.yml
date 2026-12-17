@@ -55,3 +55,9 @@ jobs:
         run: |
           docker push $IMAGE:$TAG
           docker push $IMAGE:latest
+
+      - name: Trigger Render Deploy
+        env: 
+            RENDER_DEPLOY_HOOK: ${{  secrets.RENDER_DEPLOY_HOOK   }}
+        run: |
+            curl -fsS -X POST "$RENDER_DEPLOY_HOOK&imgURL=${IMAGE//\//%2F}%3A${TAG}"
